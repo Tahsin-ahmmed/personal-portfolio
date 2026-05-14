@@ -72,6 +72,7 @@
             background-color: rgba(9, 10, 15, 0.85);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 0;
         }
         .navbar-brand {
             font-size: 1.5rem;
@@ -88,6 +89,99 @@
         }
         .nav-link:hover, .nav-link.active {
             color: var(--gold) !important;
+        }
+        
+        /* Navbar Toggler - Hamburger Menu */
+        .navbar-toggler {
+            padding: 0.35rem 0.65rem !important;
+            font-size: 1.25rem !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background-color: transparent !important;
+            border: 1.5px solid var(--gold) !important;
+            border-radius: 6px !important;
+            transition: all 0.3s ease !important;
+            outline: none !important;
+            box-shadow: none !important;
+            /* visibility controlled via media queries below */
+        }
+        
+        .navbar-toggler:focus,
+        .navbar-toggler:active,
+        .navbar-toggler.collapsed {
+            background-color: transparent !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border: 1.5px solid var(--gold) !important;
+        }
+        
+        .navbar-toggler:hover {
+            border-color: var(--gold-hover) !important;
+            background-color: rgba(74, 158, 255, 0.1) !important;
+        }
+        
+        .navbar-toggler i {
+            color: var(--gold) !important;
+            font-size: 1.2rem !important;
+        }
+        
+        /* Navbar Collapse Menu */
+        .navbar-collapse {
+            margin-top: 0.5rem;
+        }
+        
+        .navbar-nav {
+            gap: 0;
+        }
+        
+        .navbar-nav .nav-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .navbar-nav .nav-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Ensure collapse works properly on mobile */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: rgba(9, 10, 15, 0.95);
+                border-bottom: 1px solid var(--border-color);
+                backdrop-filter: blur(10px);
+                z-index: 1000;
+            }
+            
+            .navbar-collapse.collapse {
+                display: none !important;
+            }
+            
+            .navbar-collapse.collapse.show {
+                display: block !important;
+            }
+            
+            .navbar-nav {
+                flex-direction: column;
+                padding: 0.5rem 0;
+            }
+            
+            .nav-item {
+                width: 100%;
+                padding: 0;
+            }
+            
+            .nav-link {
+                padding: 0.75rem 1rem !important;
+                display: block;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .nav-item:last-child .nav-link {
+                border-bottom: none;
+            }
         }
 
         /* Hero Section */
@@ -141,15 +235,34 @@
             border-color: var(--gold);
             color: var(--gold);
         }
-        .social-links a {
-            color: var(--text-muted);
-            font-size: 1.2rem;
-            margin-right: 15px;
-            transition: color 0.3s;
-            text-decoration: none;
+        
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
         }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            background-color: transparent;
+        }
+        
         .social-links a:hover {
+            border-color: var(--gold);
             color: var(--gold);
+            background-color: rgba(74, 158, 255, 0.1);
         }
 
         /* Abstract Shape */
@@ -203,7 +316,7 @@
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
         /* Section Titles */
-        .section-padding { padding: 100px 0; }
+        .section-padding { padding: 50px 0; }
         .section-subtitle {
             color: var(--text-muted);
             font-size: 0.75rem;
@@ -219,7 +332,7 @@
         }
         .section-title {
             font-size: 3rem;
-            margin-bottom: 50px;
+            margin-bottom: 30px;
         }
 
         /* Cards */
@@ -301,6 +414,306 @@
             padding: 15px;
             border-radius: 8px;
         }
+
+        /* Mobile Responsive - Extra Small Devices (320px - 576px) */
+        @media (max-width: 575.98px) {
+            /* Navbar Mobile Responsive */
+            .navbar {
+                padding: 0.5rem 0;
+            }
+            
+            .navbar-brand img {
+                height: 50px !important;
+                width: auto;
+            }
+            
+            .nav-link {
+                font-size: 0.7rem;
+                margin: 0 5px;
+                padding: 8px 0;
+            }
+            
+            .navbar-toggler {
+                padding: 0.3rem 0.6rem !important;
+                font-size: 1rem !important;
+                border: 1.5px solid var(--gold) !important;
+            }
+            
+            .navbar-toggler i {
+                font-size: 1rem !important;
+            }
+            
+            .hero-section {
+                min-height: auto;
+                padding-top: 80px;
+                padding-bottom: 40px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+                margin-top: 20px;
+                margin-bottom: 15px;
+                line-height: 1.2;
+            }
+            
+            .badge-custom {
+                font-size: 0.65rem;
+                padding: 5px 12px;
+                margin-bottom: 20px;
+            }
+            
+            .hero-graphics {
+                height: auto;
+                margin-bottom: 30px;
+                margin-top: 20px;
+            }
+            
+            .circle-main {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .orbit {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .hero-section p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+            
+            .d-flex.flex-wrap.gap-3 {
+                flex-direction: column;
+                gap: 10px !important;
+            }
+            
+            .d-flex.flex-wrap.gap-3 .btn {
+                width: 100%;
+                text-align: center;
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .social-links {
+                margin-top: 15px;
+                justify-content: center;
+                gap: 10px !important;
+            }
+            
+            .social-links a {
+                width: 40px;
+                height: 40px;
+                font-size: 0.95rem;
+            }
+            
+            .section-padding {
+                padding: 30px 0 !important;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 15px !important;
+            }
+            
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            
+            .pe-lg-5 {
+                padding-right: 0 !important;
+            }
+            
+            p {
+                font-size: 0.95rem !important;
+                line-height: 1.6 !important;
+            }
+        }
+
+        /* Tablet - Small Devices (576px - 768px) */
+        @media (max-width: 767.98px) {
+            /* Navbar Tablet Responsive */
+            .navbar-brand img {
+                height: 55px !important;
+            }
+            
+            .nav-link {
+                font-size: 0.7rem;
+                margin: 0 8px;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .hero-graphics {
+                height: auto;
+                margin-bottom: 30px;
+            }
+            
+            .circle-main {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .orbit {
+                width: 380px;
+                height: 380px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 20px !important;
+            }
+            
+            .social-links {
+                margin-top: 15px;
+                gap: 10px !important;
+            }
+            
+            .social-links a {
+                width: 42px;
+                height: 42px;
+            }
+            
+            .section-padding {
+                padding: 40px 0 !important;
+            }
+        }
+
+        /* Medium Devices (768px - 992px) */
+        @media (max-width: 991.98px) {
+            /* Navbar Medium Responsive */
+            .navbar-brand img {
+                height: 60px !important;
+            }
+            
+            .nav-link {
+                font-size: 0.7rem;
+                margin: 0 10px;
+            }
+            
+            .hero-section {
+                padding-top: 100px;
+            }
+            
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-graphics {
+                height: auto;
+                margin-top: 30px;
+            }
+            
+            .circle-main {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .orbit {
+                width: 420px;
+                height: 420px;
+            }
+            
+            .social-links {
+                margin-top: 15px;
+                gap: 12px !important;
+            }
+            
+            .social-links a {
+                width: 43px;
+                height: 43px;
+            }
+            
+            .section-padding {
+                padding: 50px 0 !important;
+            }
+        }
+
+        /* Large Devices (992px and above) */
+        @media (min-width: 992px) {
+            /* Navbar Desktop Responsive */
+            .navbar-brand img {
+                height: 70px !important;
+            }
+            
+            .nav-link {
+                font-size: 0.75rem;
+                margin: 0 10px;
+            }
+            
+            .hero-section {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+            }
+            
+            .hero-graphics {
+                height: 400px;
+            }
+            
+            .social-links {
+                margin-top: 15px;
+                gap: 12px;
+            }
+            
+            .social-links a {
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* Available for Work Badge Responsive */
+        .available-badge {
+            bottom: 40px !important;
+            right: -40px !important;
+        }
+
+        @media (max-width: 991.98px) {
+            .available-badge {
+                bottom: 20px !important;
+                right: 20px !important;
+                font-size: 0.8rem;
+                padding: 8px 14px !important;
+            }
+            
+            .available-badge span:first-child {
+                width: 8px !important;
+                height: 8px !important;
+            }
+        }
+
+        /* Control navbar-toggler visibility per breakpoint */
+        @media (min-width: 992px) {
+            .navbar-toggler {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-toggler {
+                display: flex !important;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .available-badge {
+                bottom: 15px !important;
+                right: 15px !important;
+                font-size: 0.75rem;
+                padding: 6px 12px !important;
+            }
+            
+            .available-badge span:first-child {
+                width: 6px !important;
+                height: 6px !important;
+            }
+        }
     </style>
 </head>
 <body> <!-- Removed native Bootstrap scrollspy from body -->
@@ -311,8 +724,8 @@
             <a class="navbar-brand" href="#home">
                 <img src="assets/logo.png" alt="Tahsin Ahmmed" style="height: 70px; width: auto; object-fit: contain; background-color: transparent; padding: 0;">
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">
-                <i class="fas fa-bars text-gold"></i>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">
+                <i class="fas fa-bars"></i>
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav ms-auto py-4 py-lg-0">
